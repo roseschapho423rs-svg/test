@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wolvesville Accounts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Players</h1>
+<div id="list"></div>
+
+<script>
+fetch("https://docs.google.com/spreadsheets/d/1WYSV3oc6BOAjva9AA419a-ubtZaguTDlog5j-v8hK78/gviz/tq?tqx=out:json")
+.then(res => res.text())
+.then(text => {
+const json = JSON.parse(text.substring(47, text.length - 2));
+const rows = json.table.rows;
+const list = document.getElementById("list");
+
+rows.forEach(r => {
+const name = r.c[0].v;
+const card = document.createElement("div");
+card.className = "card";
+card.innerHTML = `<a href="profile.html?name=${name}">${name}</a>`;
+list.appendChild(card);
+});
+});
+</script>
+
+</body>
+</html>

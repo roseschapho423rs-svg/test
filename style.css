@@ -1,0 +1,29 @@
+body {
+font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+background: #f6f7f9;
+margin: 0;
+padding: 20px;
+}
+
+h1, h2 {
+text-align: center;
+}
+
+.card {
+background: white;
+border-radius: 12px;
+padding: 16px;
+margin-bottom: 12px;
+box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+a {
+text-decoration: none;
+color: #000;
+font-weight: 600;
+}
+
+.value {
+font-size: 20px;
+margin-top: 8px;
+}

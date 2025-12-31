@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 id="name"></h2>
+
+<div class="card">
+<div class="value" id="coins"></div>
+<div class="value" id="gems"></div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const targetName = params.get("name");
+
+fetch("https://docs.google.com/spreadsheets/d/1WYSV3oc6BOAjva9AA419a-ubtZaguTDlog5j-v8hK78/gviz/tq?tqx=out:json")
+.then(res => res.text())
+.then(text => {
+const json = JSON.parse(text.substring(47, text.length - 2));
+const rows = json.table.rows;
+
+rows.forEach(r => {
+const name = r.c[0].v;
+if (name === targetName) {
+document.getElementById("name").innerText = name;
+document.getElementById("coins").innerText = "🪙 เหรียญ: " + r.c[1].v;
+document.getElementById("gems").innerText = "💎 เพชร: " + r.c[2].v;
+}
+});
+});
+</script>
+
+</body>
+</html>
